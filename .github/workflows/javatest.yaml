@@ -3,7 +3,7 @@ name : Run Java Test
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   test:
@@ -22,14 +22,15 @@ jobs:
 
 
       - name: Send HTML Report Mail
-        uses: dawid6/action-send-mail@v3
+        if: always()
+        uses: dawidd6/action-send-mail@v3
         with:
           server-address: smtp.gmail.com
           server-port: 465
           secure: true
 
-          username : ${{secrets.MAIL_USERNAME}}
-          password : ${{secrets.MAIL_PASSWORD}}
+          username : ${{secrets.USERNAME_HIDE}}
+          password : ${{secrets.PASSWORD_HIDE}}
 
           subject : Automation Test Report
 
